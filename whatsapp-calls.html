@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid Enugu | WhatsApp & Calls</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #ffffff; color: white; line-height: 1.6; }
+        header { background: #475569; color: #fff; position: sticky; top: 0; z-index: 100; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand span { color: white; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .links a.backend-link { background: black; color: #fbbf24; border: 1px solid #475569; }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+        .heading { text-align: center; margin-bottom: 2rem; }
+        .heading h1 { color: black; font-size: 2.1rem; margin-bottom: 0.4rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card { background: black; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.75rem; }
+        .card h2 { color: white; margin-bottom: 0.6rem; font-size: 1.25rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: black; }
+        input, textarea { width: 100%; padding: 0.75rem; border: 2px solid black; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; background: #fff; }
+        .btn { display: inline-block; width: 100%; text-align: center; padding: 0.8rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; margin-bottom: 0.65rem; }
+        .btn-wa { background: green; color: white; }
+        .btn-call { background: green; color: white; }
+        footer { background: black; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="brand">⚡ FRANK<span>GRID</span> ENUGU</a>
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="email-validator.html">Email Validator</a>
+                <a href="whatsapp-calls.html" class="active">WhatsApp & Calls</a>
+                <a href="backend.html" class="backend-link">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="heading">
+            <h1>WHATSAPP & CALLS</h1>
+            <p style="color: black;"><b>Send a WhatsApp message or call our Nigerian phone lines directly.</b></p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Send a WhatsApp Message</h2>
+                <p style="margin-bottom:1rem; color: white;">WhatsApp Line: <strong>+234 902 283 4766</strong></p>
+
+                <form onsubmit="openWhatsAppMessage(event)">
+                    <label for="waSender">Your Name</label>
+                    <input type="text" id="waSender" placeholder="Your name">
+
+                    <label for="waText">Message</label>
+                    <textarea id="waText" rows="3" placeholder="Type your WhatsApp message..." required></textarea>
+
+                    <button type="submit" class="btn btn-wa">Send Message on WhatsApp</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Phone Calls</h2>
+                <p style="margin-bottom:1rem; color: white;">Tap to place a call:</p>
+
+                <a href="tel:+2347073177749" class="btn btn-call">Call Line 1: +234 707 317 7749</a>
+                <a href="tel:+2349022834766" class="btn btn-call">Call Line 2: +234 902 283 4766</a>
+
+                <p style="font-size:0.9rem; color: white; margin-top:0.75rem;">
+                    Enugu, Nigeria • Mon – Sat, 8:00 AM – 6:00 PM WAT
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Frankgrid Renewable Energy | Enugu, Nigeria</p>
+    </footer>
+
+    <script src="backend.js"></script>
+    <script>
+        function openWhatsAppMessage(e) {
+            e.preventDefault();
+            const sender = document.getElementById('waSender').value.trim();
+            const text = document.getElementById('waText').value.trim();
+            const combined = sender ? `Hello Frankgrid Enugu, I am ${sender}. ${text}` : text;
+            window.open(createWhatsAppLink(combined), '_blank');
+        }
+    </script>
+</body>
+</html>

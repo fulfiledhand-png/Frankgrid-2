@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid Enugu | Email Address Validator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #ffffff; color: white; line-height: 1.6; }
+        header { background: #425569; color: #fff; position: sticky; top: 0; z-index: 100; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand span { color: white; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .links a.backend-link { background: black; color: #fbbf24; border: 1px solid black; }
+        .wrap { max-width: 620px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+        .heading { text-align: center; margin-bottom: 2rem; }
+        .heading h1 { color: black; font-size: 2.1rem; margin-bottom: 0.4rem; }
+        .box { background: black; border: 1px solid white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+        label { display: block; font-weight: 600; margin-bottom: 0.45rem; color: white; }
+        input { width: 100%; padding: 0.8rem 0.9rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; outline: none; }
+        input:focus { border-color: #059669; }
+        .btn { width: 100%; padding: 0.85rem; background: blue; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .btn:hover { background: green; }
+        .result { display: none; margin-top: 1.25rem; padding: 1rem; border-radius: 8px; font-weight: 600; }
+        footer { background: black; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="brand">⚡ FRANK<span>GRID</span> ENUGU</a>
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="email-validator.html" class="active">Email Validator</a>
+                <a href="whatsapp-calls.html">WhatsApp & Calls</a>
+                <a href="backend.html" class="backend-link">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="heading">
+            <h1>EMAIL ADDRESS VALIDATION</h1>
+            <p style="color:black;"><b>Check whether an inputted email address follows a basic valid format.</b></p>
+        </div>
+
+        <div class="box">
+            <label for="validatorInput">Enter Email Address</label>
+            <input type="text" id="validatorInput" placeholder="example@domain.com">
+            <button type="button" class="btn" onclick="runEmailCheck()">Check Email</button>
+            <div id="resultBox" class="result"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Frankgrid Renewable Energy | Enugu, Nigeria</p>
+    </footer>
+
+    <script src="backend.js"></script>
+    <script>
+        function runEmailCheck() {
+            const raw = document.getElementById('validatorInput').value;
+            const res = checkBasicEmailFormat(raw);
+            const box = document.getElementById('resultBox');
+            box.style.display = 'block';
+
+            if (res.valid) {
+                box.style.background = '#f0fdf4';
+                box.style.border = '2px solid #059669';
+                box.style.color = '#065f46';
+                box.textContent = 'Valid: "' + raw.trim() + '" follows a basic valid email format.';
+            } else {
+                box.style.background = '#fef2f2';
+                box.style.border = '2px solid #dc2626';
+                box.style.color = '#991b1b';
+                box.textContent = 'Invalid: ' + res.message;
+            }
+        }
+    </script>
+</body>
+</html>

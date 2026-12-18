@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid | Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #ffffff; color: white; line-height: 1.6; }
+        header { background: #475569; color: #fff; position: sticky; top: 0; z-index: 100; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand span { color: white; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .links a.backend-link { background: black; color: #fbbf24; border: 1px solid #475569; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+        .hero { background: linear-gradient(135deg, black, black); color: #fff; padding: 3.5rem 2rem; border-radius: 14px; text-align: center; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2.35rem; margin-bottom: 1rem; }
+        .hero p { max-width: 700px; margin: 0 auto 1.75rem; color: #d1fae5; }
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+        .btn { padding: 0.75rem 1.3rem; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; }
+        .btn-green { background: blue; color: white; }
+        .btn-gold { background: darkgreen; color: white; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+        .card { background: black; border: 1px solid black; border-radius: 12px; padding: 1.5rem; }
+        .card h2 { color: white; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        footer { background: black; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="brand">⚡ FRANK<span>GRID</span> ENUGU</a>
+            <nav class="links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="email-validator.html">Email Validator</a>
+                <a href="whatsapp-calls.html">WhatsApp & Calls</a>
+                <a href="backend.html" class="backend-link">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <img src="D:\Renewable-energy-company\file_00000000d69881f4b999daf0767dc839.png" style="height: 103%; width: 100%; object-fit: cover;">
+            <h1>Clean Renewable Energy Solutions in Enugu, Nigeria</h1>
+            <p><b>Solar installations, battery storage, energy audits, and ongoing maintenance for homes, schools, clinics, and businesses.</b></p>
+            <div class="actions">
+                <a href="contact.html" class="btn btn-green">Send Email Inquiry</a>
+                <a href="whatsapp-calls.html" class="btn btn-gold">WhatsApp & Calls</a>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Solar & Hybrid Systems</h2>
+                <p>Custom solar arrays, inverters, and battery banks sized for reliable daily power.</p>
+            </div>
+            <div class="card">
+                <h2>Completed Projects</h2>
+                <p>Explore recent residential, commercial, and community energy installations.</p>
+            </div>
+            <div class="card">
+                <h2>Direct Support Channels</h2>
+                <p>Email us with live response tracking, or use our dedicated WhatsApp & Nigeria Calls page.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Frankgrid Renewable Energy | Enugu, Nigeria</p>
+    </footer>
+</body>
+</html>

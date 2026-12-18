@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid Enugu | Contact Us</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #ffffff; color: white; line-height: 1.6; }
+        header { background: #475569; color: #fff; position: sticky; top: 0; z-index: 100; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand span { color: white; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .links a.backend-link { background: black; color: #fbbf24; border: 1px solid #475569; }
+        .wrap { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+        .heading { text-align: center; margin-bottom: 2rem; }
+        .heading h1 { color: black; font-size: 2.1rem; margin-bottom: 0.4rem; }
+        .box { background: black; border: 1px solid #cbd5e1; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+        .field { margin-bottom: 1.15rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: white; }
+        input, select, textarea { width: 100%; padding: 0.75rem 0.9rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
+        input:focus, select:focus, textarea:focus { border-color: #059669; }
+        input.valid { border-color: black; background: #f0fdf4; }
+        input.invalid { border-color: #dc2626; background: #fef2f2; }
+        .msg { font-size: 0.88rem; margin-top: 0.3rem; font-weight: 600; }
+        .ok { color: #059669; }
+        .err { color: #dc2626; }
+        .btn { width: 100%; padding: 0.85rem; background: blue; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .btn:hover { background: green; }
+        .response-box { display: none; margin-top: 1.75rem; padding: 1.35rem; border-radius: 10px; background: #f0fdf4; border: 2px solid #059669; }
+        .reply-item { margin-top: 0.9rem; padding: 1rem; background: #fff; border-left: 4px solid #059669; border-radius: 6px; }
+        .alt-note { margin-top: 1.25rem; text-align: center; font-size: 0.92rem; color: #475569; }
+        .alt-note a { color: white; font-weight: 700; }
+        footer { background: black; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="brand">⚡ FRANK<span>GRID</span> ENUGU</a>
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html" class="active">Contact Us</a>
+                <a href="email-validator.html">Email Validator</a>
+                <a href="whatsapp-calls.html">WhatsApp & Calls</a>
+                <a href="backend.html" class="backend-link">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="heading">
+            <h1>CONTACT US</h1>
+            <p style="color:black;"><b>Send an email below and watch for the response right here when replied on the Back End page.</b></p>
+        </div>
+
+        <div class="box">
+            <form id="contactForm" novalidate>
+                <div class="field">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Your full name" required>
+                </div>
+
+                <div class="field">
+                    <label for="emailInput">Email Address</label>
+                    <input type="email" id="emailInput" placeholder="you@example.com" required>
+                    <div id="emailFeedback" class="msg"></div>
+                </div>
+
+                <div class="field">
+                    <label for="phoneInput">Phone Number (Nigeria)</label>
+                    <input type="tel" id="phoneInput" placeholder="e.g. 0803 000 0000" required>
+                </div>
+
+                <div class="field">
+                    <label for="serviceSelect">Service Needed</label>
+                    <select id="serviceSelect">
+                        <option value="Residential Solar Installation">Residential Solar Installation</option>
+                        <option value="Commercial / Office System">Commercial / Office System</option>
+                        <option value="Load Assessment & Design">Load Assessment & Design</option>
+                        <option value="Maintenance & Health Check">Maintenance & Health Check</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="messageInput">Message</label>
+                    <textarea id="messageInput" rows="4" placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Send Email</button>
+            </form>
+
+            <div id="responseBox" class="response-box">
+                <h3 style="color:#065f46; font-size:1.1rem;">Email Sent</h3>
+                <p id="sentInfo" style="margin-top:0.4rem; font-size:0.95rem;"></p>
+                <p id="responseStatus" style="margin-top:0.5rem; font-size:0.9rem; font-weight:700; color:#b45309;">
+                    Waiting for response... (Open the Back End page to send a reply)
+                </p>
+                <div id="replyOutput"></div>
+            </div>
+
+            <p class="alt-note">
+                Want to chat on WhatsApp or call? Visit the <a href="whatsapp-calls.html">WhatsApp & Calls Page</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Frankgrid Renewable Energy | Enugu, Nigeria</p>
+    </footer>
+
+    <script src="backend.js"></script>
+    <script>
+        let activeId = null;
+        const emailInput = document.getElementById('emailInput');
+        const emailFeedback = document.getElementById('emailFeedback');
+
+        emailInput.addEventListener('input', () => {
+            const val = emailInput.value;
+            if (!val.trim()) {
+                emailInput.classList.remove('valid', 'invalid');
+                emailFeedback.textContent = '';
+                return;
+            }
+            const res = checkBasicEmailFormat(val);
+            emailInput.className = res.valid ? 'valid' : 'invalid';
+            emailFeedback.className = 'msg ' + (res.valid ? 'ok' : 'err');
+            emailFeedback.textContent = (res.valid ? '✓ ' : '✗ ') + res.message;
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = emailInput.value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const service = document.getElementById('serviceSelect').value;
+            const message = document.getElementById('messageInput').value.trim();
+
+            const check = checkBasicEmailFormat(email);
+            if (!check.valid) {
+                emailInput.className = 'invalid';
+                emailFeedback.className = 'msg err';
+                emailFeedback.textContent = '✗ ' + check.message;
+                emailInput.focus();
+                return;
+            }
+
+            if (!fullName || !phone || !message) {
+                alert('Please fill in your name, phone number, and message.');
+                return;
+            }
+
+            const saved = recordEmailSubmission({ fullName, email, phone, service, message });
+            activeId = saved.id;
+
+            document.getElementById('responseBox').style.display = 'block';
+            document.getElementById('sentInfo').innerHTML =
+                `<strong>ID:</strong> ${saved.id} | <strong>From:</strong> ${saved.fullName} (${saved.email})<br>` +
+                `<strong>Service:</strong> ${saved.service}<br>` +
+                `<strong>Message:</strong> ${saved.message}`;
+            document.getElementById('responseStatus').style.color = '#b45309';
+            document.getElementById('responseStatus').textContent = 'Waiting for response from Back End page...';
+            document.getElementById('replyOutput').innerHTML = '';
+
+            document.getElementById('contactForm').reset();
+            emailInput.classList.remove('valid', 'invalid');
+            emailFeedback.textContent = '';
+        });
+
+        function checkForResponse() {
+            if (!activeId) return;
+            const item = getAllEmailSubmissions().find(entry => entry.id === activeId);
+            if (item && item.replyText) {
+                document.getElementById('responseStatus').style.color = '#047857';
+                document.getElementById('responseStatus').textContent = 'Response Received';
+                document.getElementById('replyOutput').innerHTML = `
+                    <div class="reply-item">
+                        <strong>Response (${item.repliedAt}):</strong>
+                        <p style="margin-top:0.35rem;">${item.replyText}</p>
+                    </div>
+                `;
+            }
+        }
+
+        window.addEventListener('storage', checkForResponse);
+        setInterval(checkForResponse, 1500);
+    </script>
+</body>
+</html>

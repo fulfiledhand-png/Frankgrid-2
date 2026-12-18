@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid Enugu | Back End</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+        header { background: #475569; border-bottom: 1px solid white; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .wrap { max-width: 1050px; margin: 0 auto; padding: 2.25rem 1.25rem; }
+        h1 { color: white; font-size: 1.8rem; margin-bottom: 0.35rem; }
+        .sub { color: white; margin-bottom: 1.75rem; }
+        .card { background: white; border: 1px solid white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+        .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid white; padding-bottom: 0.7rem; margin-bottom: 0.85rem; }
+        .body-text { background: white; padding: 0.9rem; border-radius: 8px; margin: 0.75rem 0; }
+        textarea { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid white; background: #0f172a; color: #fff; font-size: 0.95rem; margin-bottom: 0.75rem; }
+        .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        button, .link-btn { padding: 0.55rem 1rem; border-radius: 7px; border: none; cursor: pointer; font-weight: 700; font-size: 0.88rem; text-decoration: none; display: inline-block; }
+        .btn-reply { background: #10b981; color: #052e16; }
+        .btn-wa { background: #25D366; color: #052e16; }
+        .btn-call { background: #f59e0b; color: #0f172a; }
+        .btn-del { background: #ef4444; color: #fff; margin-left: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="backend.html" class="brand">⚡ FRANKGRID BACK END</a>
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="email-validator.html">Email Validator</a>
+                <a href="whatsapp-calls.html">WhatsApp & Calls</a>
+                <a href="backend.html" class="active">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <h1>BACK END INBOXLIST & RESPONSE</h1>
+        <p class="sub"><b>Emails submitted on Contact Us appear here. Send a response to display it back on Contact Us, or reach out via WhatsApp or call.</b></p>
+        <div id="inboxList"></div>
+    </main>
+
+    <script src="backend.js"></script>
+    <script>
+        function renderInbox() {
+            const list = getAllEmailSubmissions();
+            const container = document.getElementById('inboxList');
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="card" style="text-align:center; color:#94a3b8;">No emails received yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const waDigits = normalizeNgPhoneForWhatsApp(item.phone);
+                return `
+                <div class="card">
+                    <div class="meta">
+                        <div><strong>${item.fullName}</strong> (${item.email}) • 📞 ${item.phone}</div>
+                        <div style="color:#94a3b8; font-size:0.85rem;">${item.id} • ${item.sentAt} • <strong>${item.status}</strong></div>
+                    </div>
+                    <div><strong>Service:</strong> ${item.service}</div>
+                    <div class="body-text">${item.message}</div>
+                    ${item.replyText ? `
+                        <div style="background:#064e3b; padding:0.85rem; border-radius:8px; margin-bottom:0.85rem;">
+                            <strong>Sent Response (${item.repliedAt}):</strong>
+                            <p style="margin-top:0.25rem;">${item.replyText}</p>
+                        </div>
+                    ` : ''}
+                    <textarea id="reply-${item.id}" rows="2" placeholder="Type your response..."></textarea>
+                    <div class="row">
+                        <button class="btn-reply" onclick="postReply('${item.id}')">Send Response</button>
+                        <a href="https://wa.me/${waDigits}" target="_blank" class="link-btn btn-wa">WhatsApp Sender</a>
+                        <a href="tel:${item.phone}" class="link-btn btn-call">Call Sender</a>
+                        <button class="btn-del" onclick="removeEntry('${item.id}')">Delete</button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function postReply(id) {
+            const input = document.getElementById(`reply-${id}`);
+            const text = input.value.trim();
+            if (!text) {
+                alert('Please enter a response first.');
+                return;
+            }
+            sendBackendResponse(id, text);
+            renderInbox();
+        }
+
+        function removeEntry(id) {
+            if (confirm('Delete this message?')) {
+                deleteEmailSubmission(id);
+                renderInbox();
+            }
+        }
+
+        window.addEventListener('storage', renderInbox);
+        renderInbox();
+    </script>
+</body>
+</html>

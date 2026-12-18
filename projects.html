@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankgrid Enugu | Projects</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #ffffff; color: white; line-height: 1.6; }
+        header { background: #475569; color: #fff; position: sticky; top: 0; z-index: 100; }
+        .nav { max-width: 1280px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .brand { color: black; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand span { color: white; }
+        .links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .links a { color: #cbd5e1; text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+        .links a:hover, .links a.active { background: black; color: #fff; }
+        .links a.backend-link { background: black; color: #fbbf24; border: 1px solid black; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+        .heading { text-align: center; margin-bottom: 2rem; }
+        .heading h1 { color: #0f172a; font-size: 2.1rem; margin-bottom: 0.4rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+        .project-card { border: 1px solid white; border-radius: 12px; overflow: hidden; background: black; }
+        .banner { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; color: #fff; }
+        .body { padding: 1.25rem; }
+        .body h2 { color: black; font-size: 1.15rem; margin-bottom: 0.35rem; }
+        .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #047857; background: #d1fae5; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.5rem; }
+        footer { background: black; color: white; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="brand">⚡ FRANK<span>GRID</span> ENUGU</a>
+            <nav class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="email-validator.html">Email Validator</a>
+                <a href="whatsapp-calls.html">WhatsApp & Calls</a>
+                <a href="backend.html" class="backend-link">Back End</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="heading">
+            <h1>PROJECTS</h1>
+            <p style="color: black;"><b>Selected renewable energy deployments and upgrades.</b></p>
+        </div>
+
+        <div class="grid">
+            <div class="project-card">
+                <div class="banner" style="background: linear-gradient(135deg, #1c0b7a, #1c0b7a);">☀️🏠</div>
+                <img src="D:\Renewable-energy-company\file_0000000043e88246af3375ef8922c909.png" alt="10kVA Hybrid Solar Home" style="height: 70%; width: 100%; object-fit: cover;"
+                <div class="body">
+                    <span class="tag">Residential • Enugu</span>
+                    <h2>10kVA Hybrid Solar Home</h2>
+                    <p>Solar array and lithium storage providing quiet overnight and daytime power.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="banner" style="background: linear-gradient(135deg, #5e0461, #5e0461);">🏢🔋</div>
+                <img src="D:\Renewable-energy-company\file_000000002b4c82108be20a2d05cd8457.png" alt="20kw Clinic & Office Backup" style="height: 70%; width: 100%; object-fit: cover;"
+                <div class="body">
+                    <span class="tag">Commercial</span>
+                    <h2>20kW Clinic & Office Backup</h2>
+                    <p>Dedicated solar power system supporting lighting, computers, and diagnostic gear.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="banner" style="background: linear-gradient(135deg, #b40505, #b40505);">⚡🌱</div>
+                <img src="D:\Renewable-energy-company\file_00000000b9a08210986bfef98c369165.png" alt="Battery Bank Modernization" style="height: 70%; width: 100%; object-fit: cover;"
+                <div class="body">
+                    <span class="tag">Upgrade</span>
+                    <h2>Battery Bank Modernization</h2>
+                    <p>Upgraded legacy storage to high-cycle lithium modules with balanced protection.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Frankgrid Renewable Energy | Enugu, Nigeria</p>
+    </footer>
+</body>
+</html>
